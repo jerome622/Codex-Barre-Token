@@ -1,0 +1,73 @@
+#####################################################################
+#                                                                   #
+#     CE DOSSIER EST POUR LES ABONNEMENTS  CHATGPT  « GO »          #
+#                                                                   #
+#  Fait et testé UNIQUEMENT avec un plan Go (limite « mois »).      #
+#  Autres plans (Plus, Pro, Free...) : jamais testé, les limites    #
+#  affichées (5 h / semaine) et le coût peuvent être différents.    #
+#                                                                   #
+#####################################################################
+
+BARRE TOKEN POUR CODEX (terminal ChatGPT) — version 1.1 — 05/12/2026 — PLAN GO
+=====================================================================
+
+CE QUE ÇA FAIT
+Une barre en bas du terminal Codex, sur deux lignes :
+  [CODEX] modèle · réglage   jauge colorée (vert < 70 %, jaune < 90 %, rouge)   % de contexte   tokens utilisés/fenêtre
+  tokens envoyés (in) · reçus (out) · coût en $ (si fourni) · limites 5 h / semaine / mois avec le temps avant remise à zéro · dossier
+Les chiffres sont ceux que Codex donne lui-même (comptage officiel), pas une estimation.
+
+CE QU'IL FAUT
+- Codex CLI version 0.171.0 ou plus (npm install -g @openai/codex), connecté à ChatGPT
+- Python 3 (la commande « py » ou « python »)
+
+INSTALLATION (2 minutes)
+1. Ouvrir un terminal dans CE dossier.
+2. py installer.py        (installe la barre ET Token Optimizer)
+   py installer.py --sans-optimizer   (la barre seulement)
+3. Fermer Codex, le relancer. La barre apparaît.
+Pour tout enlever : py installer.py --retirer
+
+TOKEN OPTIMIZER (plugin d'un tiers : alexgreensh/token-optimizer sur GitHub)
+- Dans Codex : tape  $token  puis choisis « token-optimizer »,  ou demande « analyse mes tokens ».
+- Il mesure ce que Codex consomme au démarrage (skills, config...) et propose des économies.
+- Il ne change rien sans ton accord. Il contient des hooks : Codex peut demander de les approuver, à toi de décider.
+- Vérifier qu'il est actif : /plugins dans Codex (case cochée).
+
+CE QUE L'INSTALLATEUR FAIT (rien de caché)
+- copie barre.py dans  <dossier utilisateur>\.codex\statusline\
+- lance : codex mcp add barre-jerome -- <python> -u <chemin>\barre.py
+- (sauf --sans-optimizer) codex plugin marketplace add alexgreensh/token-optimizer  puis  codex plugin add token-optimizer@alexgreensh-token-optimizer
+- lance : codex features enable tui_extensions_statusline   (la fonction « Custom status line » est expérimentale)
+- ajoute dans ~\.codex\config.toml, sous [tui] :
+    status_line_provider = { server = "barre-jerome", tool = "barre" }
+  (copie de sauvegarde : config.toml.avant-barre)
+
+À LA MAIN (si l'installateur échoue)
+  codex mcp add barre-jerome -- python -u C:/chemin/vers/barre.py
+  codex features enable tui_extensions_statusline
+  dans Codex : /statusline  ->  « Choose a status line provider »  ->  « Barre Token (jauge) »
+  Si elle n'apparaît pas : F2 affiche les avertissements.
+  Token Optimizer à la main :  codex plugin marketplace add alexgreensh/token-optimizer
+                               codex plugin add token-optimizer@alexgreensh-token-optimizer
+
+MODIFIER (tout est dans barre.py)
+- render(state) : construit l'affichage. ligne1 et ligne2 sont des listes d'éléments t("texte", "couleur", gras).
+- Couleurs : red green yellow blue magenta cyan white, ou status-model / status-usage / status-path / status-limit / status-branch …
+- jauge(pct, n=14) : longueur de la jauge. etat(p) : seuils de couleur (70 et 90).
+- Données disponibles : voir ~\.codex\skills\.system\create-statusline\references\statusline.d.ts
+  (modèle, contexte, tokens, coût, limites, dossier, état de l'agent …).
+- Après chaque modification de barre.py : relancer Codex (le programme est relu au démarrage).
+- Test sans Codex : py essai.py  (doit afficher OK)
+
+LIMITES CONNUES
+- Remplace la barre simple de Codex (/statusline), elle ne s'ajoute pas à côté.
+- Pas de note « Quality » ni de [PONYTAIL] comme dans Claude Code : Codex ne donne pas ces données.
+- Le coût en $ n'apparaît pas avec tous les abonnements (absent avec le plan Go).
+- Si Codex rejette un élément (balise inconnue, texte trop long), il arrête la barre et renvoie vers /statusline.
+- Testé seulement sur Windows 11, Codex 0.174.0, plan Go. Couleur jaune/rouge de la jauge non vue en vrai.
+- Fonction expérimentale d'OpenAI : elle peut changer dans une future version de Codex.
+
+NOTE DE VERSION
+1.1 (05/12/2026) : ajout de Token Optimizer (installé par défaut, option --sans-optimizer), bandeau « plan Go » en tête. Retrait : supprime aussi le plugin.
+1.0 (05/12/2026) : première version. Jauge de contexte, tokens in/out, coût, limites, dossier. Installateur + retrait.
