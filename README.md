@@ -59,6 +59,16 @@ Tout se passe dans **`barre.py`** (un seul fichier Python, sans dépendance) :
 
 Le détail complet, la procédure manuelle et les limites sont dans [`LISEZ-MOI.txt`](LISEZ-MOI.txt).
 
+## 🪟 Appli de bureau Codex (Windows) : petit bandeau flottant
+
+La barre ci-dessus ne marche que dans le terminal. Pour l'**appli de bureau** Codex, `bandeau.py` ouvre une petite fenêtre toujours visible qui lit les journaux `~/.codex/sessions` (chiffres exacts de l'API) et affiche : la fenêtre utilisée (par exemple 17 773 / 258 400), le total de la session et le pourcentage de la limite du mois, en orange à 70 % et rouge à 90 %.
+
+- Lancer : `pythonw bandeau.py` (Python avec tkinter, déjà inclus dans l'installeur Windows de Python).
+- Clic gauche + glisser : déplacer. Clic droit : fermer.
+- Se met à jour toutes les 2 secondes ; reste sur la dernière session si Codex est fermé.
+
+Pour avoir en plus le vrai bandeau **dans** l'appli (tokens de tes messages / réponses, « Tout compter », limite du mois), voir [ChatGPT Token Monitor 1.12.0](https://github.com/jerome622/ChatGPT-Token-Monitor/releases/tag/v1.12.0) et sa note `INSTALLER-APPLI-BUREAU.md`.
+
 ## ⚠️ Limites connues
 
 - Elle **remplace** la barre simple de Codex (`/statusline`), elle ne s'ajoute pas à côté.
@@ -69,5 +79,6 @@ Le détail complet, la procédure manuelle et les limites sont dans [`LISEZ-MOI.
 
 ## 📝 Versions
 
+- **1.2** (07/12/2026) : ajout de `bandeau.py`, petit bandeau flottant pour l'appli de bureau Codex.
 - **1.1** (05/12/2026) : ajout de Token Optimizer, bandeau « plan Go », retrait complet.
 - **1.0** (05/12/2026) : première version, jauge, tokens, limites, installateur.
